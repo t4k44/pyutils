@@ -3,14 +3,13 @@ import tomllib
 from pathlib import Path
 
 
-def load_config(app_name: str, default_config: dict, section_names=["paths", "apps"]):
+def load_config(app_name: str, default_config: dict, section_names: Optional[list]=None):
     """ ~/.config/narou/config.toml から設定を読み込む
 
     usage:
-        DEFAULTS = {
-            "db_path": "~/.config/mine/llogs.db",
-        }
-        CONFIG = load_config("lifelog", DEFAULTS)
+        DEFAULTS = { "db_path": "~/.config/mine/llogs.db", }
+        CONFIG = load_config("lifelog", DEFAULTS)   # セクションがないシンプルな config.toml に対応。
+        CONFIG = load_config("lifelog", DEFAULTS, ["paths", "apps"])    # 構造化された config.toml に対応。
 
         def get_db():
             path = Path(CONFIG["DB_PATH"]).expanduser()
@@ -23,8 +22,14 @@ def load_config(app_name: str, default_config: dict, section_names=["paths", "ap
     if config_path.exists():
         with open(config_path, "rb") as f:
             user_data = tomllib.load(f)
-            for s in section_names:
-                conf.update(user_data.get(s, {}))
+
+            if section_names:
+                # 特定のセクション [paths] [apps] 等を順にマージ
+                for s in section_names:
+                    conf.update(user_data.get(s, {}))
+            else:
+                # セクション指定がない場合はルート直下をマージ
+                conf.update(user_data)
 
     # パスっぽければ展開、そうでなければそのまま
     return {
