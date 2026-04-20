@@ -1,0 +1,25 @@
+import os
+from pathlib import Path
+from pydantic import BaseModel
+
+def load_config(app_name: str, default_config: dict):
+    """~/.config/narou/config.toml から設定を読み込む"""
+    config_dir = Path(os.getenv("XDG_CONFIG_HOME", Path.home() / ".config")) / app_name
+    config_path = config_dir / "config.toml"
+
+    conf = default_config.copy()
+
+    if config_path.exists():
+        with open(config_path, "rb") as f:
+            user_data = tomllib.load(f)
+            for s in section_names:
+                conf.update(user_data.get(s, {}))
+
+    # パスっぽければ展開、そうでなければそのまま
+    return {
+        k.upper(): Path(v).expanduser() if isinstance(v, str) and ("/" in v or "~" in v) else v 
+        for k, v in conf.items()
+    }
+
+# # 設定のロード
+# CONFIG = load_config()
