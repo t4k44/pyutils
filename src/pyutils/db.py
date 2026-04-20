@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 from sqlite_utils import Database
+from typing import Any, Dict, Optional
 
 @contextmanager
 def get_db(path):
@@ -15,3 +16,37 @@ def get_db(path):
     finally:
         if db.conn:
             db.conn.close()
+
+
+def upsert_data(
+    db: Database, 
+    table_name: str, 
+    data: Dict[str, Any], 
+    pk: str = "id"
+) -> Optional[Any]:
+    """
+    sqlite-utilsのupsertをラップ。
+    - pkがdataに含まれ、かつ有効な値がある場合は更新(UPDATE)
+    - そうでない場合は新規登録(INSERT)として振る舞うよう調整
+
+    usage:
+        new_id = upsert_data(db, "lifelog", data)
+        print(f"Saved! ID: {new_id}")
+    """
+    record = data.copy()
+
+    if pk in record and not record[pk]:
+        del record[pk]
+
+    try:
+        if pk in record and record[pk] is not None:
+            table = db[table_name].upsert(record, pk=pk)
+        else:
+            table = db[table_name].insert(record)
+
+        return table.last_pk
+
+    except Exception as e:
+        # 5. エラーハンドリングの統一
+        # logger.error(f"Failed to upsert to {table_name}: {e}")
+        raise e
