@@ -1,8 +1,8 @@
 import os
+import tomllib
 from pathlib import Path
-from pydantic import BaseModel
 
-def load_config(app_name: str, default_config: dict):
+def load_config(app_name: str, default_config: dict, section_names=["paths", "apps"]):
     """ ~/.config/narou/config.toml から設定を読み込む
 
     usage:
