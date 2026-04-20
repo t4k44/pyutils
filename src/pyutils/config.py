@@ -3,7 +3,17 @@ from pathlib import Path
 from pydantic import BaseModel
 
 def load_config(app_name: str, default_config: dict):
-    """~/.config/narou/config.toml から設定を読み込む"""
+    """ ~/.config/narou/config.toml から設定を読み込む
+
+    usage:
+        DEFAULTS = {
+            "db_path": "~/.config/mine/llogs.db",
+        }
+        CONFIG = load_config("lifelog", DEFAULTS)
+
+        def get_db():
+            path = Path(CONFIG["DB_PATH"]).expanduser()
+    """
     config_dir = Path(os.getenv("XDG_CONFIG_HOME", Path.home() / ".config")) / app_name
     config_path = config_dir / "config.toml"
 
@@ -20,6 +30,3 @@ def load_config(app_name: str, default_config: dict):
         k.upper(): Path(v).expanduser() if isinstance(v, str) and ("/" in v or "~" in v) else v 
         for k, v in conf.items()
     }
-
-# # 設定のロード
-# CONFIG = load_config()
