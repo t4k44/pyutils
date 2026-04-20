@@ -2,6 +2,7 @@ import os
 import tomllib
 from pathlib import Path
 
+
 def load_config(app_name: str, default_config: dict, section_names=["paths", "apps"]):
     """ ~/.config/narou/config.toml から設定を読み込む
 
@@ -27,6 +28,6 @@ def load_config(app_name: str, default_config: dict, section_names=["paths", "ap
 
     # パスっぽければ展開、そうでなければそのまま
     return {
-        k.upper(): Path(v).expanduser() if isinstance(v, str) and ("/" in v or "~" in v) else v 
+        k.upper(): Path(v).expanduser() if isinstance(v, str) and ("/" in v or "~" in v) else v
         for k, v in conf.items()
     }

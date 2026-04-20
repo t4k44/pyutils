@@ -4,6 +4,7 @@ from rich.logging import RichHandler
 
 from .utils import is_debug
 
+
 def setup_logger(name: str):
     """
     呼び出し元の名前を受け取ってロガーを構成する。

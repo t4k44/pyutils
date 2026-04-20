@@ -1,6 +1,8 @@
 from contextlib import contextmanager
-from sqlite_utils import Database
 from typing import Any, Dict, Optional
+
+from sqlite_utils import Database
+
 
 @contextmanager
 def get_db(path):
@@ -19,9 +21,9 @@ def get_db(path):
 
 
 def upsert_data(
-    db: Database, 
-    table_name: str, 
-    data: Dict[str, Any], 
+    db: Database,
+    table_name: str,
+    data: Dict[str, Any],
     pk: str = "id"
 ) -> Optional[Any]:
     """

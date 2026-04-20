@@ -15,3 +15,18 @@ dependencies = [
 [build-system]
 requires = ["uv_build>=0.9.21,<0.10.0"]
 build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+exclude = [".venv", "venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = [
+  "E272",   # キーワード前のスペースが複数
+  "E701",   # 1行に複数のステートメント
+]
+
+[tool.ruff.format]
+# Black互換のフォーマッタを有効化
+quote-style = "double"
