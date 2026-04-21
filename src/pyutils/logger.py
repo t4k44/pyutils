@@ -19,7 +19,7 @@ def setup_logger(name: str):
 
         if is_debug():
             logger.setLevel(logging.DEBUG)
-            formatter = logging.Formatter("[%(funcName)s: %(lineno)d] %(message)s")
+            formatter = logging.Formatter("[%(name)s.%(funcName)s: %(lineno)d] %(message)s")
         else:
             logger.setLevel(logging.INFO)
             formatter = logging.Formatter("%(message)s")

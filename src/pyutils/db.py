@@ -3,6 +3,9 @@ from typing import Any, Dict, Optional
 
 from sqlite_utils import Database
 
+from .logger import setup_logger
+
+logger = setup_logger(__name__)
 
 @contextmanager
 def get_db(path):
@@ -13,6 +16,7 @@ def get_db(path):
             db["table_name"].insert(data)
     """
     db = Database(path)
+    logger.debug(f"db path: {path}")
     try:
         yield db
     finally:
