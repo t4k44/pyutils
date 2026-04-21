@@ -1,6 +1,7 @@
 import os
 import tomllib
 from pathlib import Path
+from typing import Optional
 
 
 def load_config(app_name: str, default_config: dict, section_names: Optional[list]=None):
