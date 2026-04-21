@@ -46,13 +46,15 @@ def upsert_data(
 
     try:
         if pk in record and record[pk] is not None:
+            logger.debug(f"upsert: {table_name}")
             table = db[table_name].upsert(record, pk=pk)
         else:
-            table = db[table_name].insert(record)
+            logger.debug(f"insert: {table_name}")
+            table = db[table_name].insert(record, pk=pk)
 
         return table.last_pk
 
     except Exception as e:
         # 5. エラーハンドリングの統一
-        # logger.error(f"Failed to upsert to {table_name}: {e}")
+        logger.error(f"Failed to upsert to {table_name}: {e}")
         raise e

@@ -1,6 +1,6 @@
 [project]
 name = "pyutils"
-version = "0.1.0"
+version = "0.1.1"
 description = "Add your description here"
 readme = "README.md"
 authors = [
@@ -30,3 +30,11 @@ ignore = [
 [tool.ruff.format]
 # Black互換のフォーマッタを有効化
 quote-style = "double"
+
+[dependency-groups]
+dev = [
+    "debugpy>=1.8.20",
+    "ipdb>=0.13.13",
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+]
