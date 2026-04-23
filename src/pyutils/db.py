@@ -1,5 +1,5 @@
 from contextlib import contextmanager
-from typing import Any, Dict, Optional
+from typing import Any
 
 from sqlite_utils import Database
 
@@ -27,9 +27,9 @@ def get_db(path):
 def upsert_data(
     db: Database,
     table_name: str,
-    data: Dict[str, Any],
+    data: dict[str, Any],
     pk: str = "id"
-) -> Optional[Any]:
+) -> Any | None:
     """
     sqlite-utilsのupsertをラップ。
     - pkがdataに含まれ、かつ有効な値がある場合は更新(UPDATE)

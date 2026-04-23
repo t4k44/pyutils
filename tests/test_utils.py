@@ -1,5 +1,5 @@
-import os
 from pyutils.utils import is_debug
+
 
 def test_is_debug_true(monkeypatch):
     monkeypatch.setenv("DEBUG", "1")

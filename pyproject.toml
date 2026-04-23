@@ -1,6 +1,6 @@
 [project]
 name = "pyutils"
-version = "0.1.1"
+version = "0.1.2"
 description = "Add your description here"
 readme = "README.md"
 authors = [
@@ -12,29 +12,47 @@ dependencies = [
     "sqlite-utils>=3.39",
 ]
 
-[build-system]
-requires = ["uv_build>=0.9.21,<0.10.0"]
-build-backend = "uv_build"
-
-[tool.ruff]
-line-length = 120
-exclude = [".venv", "venv", "build", "dist"]
-
-[tool.ruff.lint]
-select = ["E", "F", "I", "W"]
-ignore = [
-  "E272",   # キーワード前のスペースが複数
-  "E701",   # 1行に複数のステートメント
-]
-
-[tool.ruff.format]
-# Black互換のフォーマッタを有効化
-quote-style = "double"
-
 [dependency-groups]
 dev = [
     "debugpy>=1.8.20",
     "ipdb>=0.13.13",
     "pytest>=9.0.3",
     "pytest-cov>=7.1.0",
+    "pytest-mock>=3.15.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.21,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+addopts   = "-v"
+testpaths = ["tests"]
+markers   = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+
+[tool.ruff]
+target-version = "py314"  # プロジェクトの最小サポートバージョンを指定
+line-length = 120
+exclude = [".venv", "venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP", "RUF"]
+ignore = [
+  "E272",   # キーワード前のスペースが複数
+  "E701",   # 1行に複数のステートメント
+  "RUF003", # 全角記号
+]
+
+[tool.ruff.format]
+quote-style = "double"  # Black互換のフォーマッタを有効化
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+  "S101",   # assert の使用を許可
+  "ARG",    # 未使用の引数を許可（fixture用）
+  "F811",   # 再定義を許可（fixture用）
+  "E501",   # 長いテストデータを許可
+  "RUF001", # 全角記号
 ]

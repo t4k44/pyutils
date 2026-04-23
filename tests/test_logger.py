@@ -1,5 +1,7 @@
 import logging
+
 from pyutils.logger import setup_logger
+
 
 def test_setup_logger_basic():
     logger = setup_logger("test_logger")

@@ -1,5 +1,7 @@
 from datetime import datetime
-from pyutils.format import to_datetime, normalize_time
+
+from pyutils.format import normalize_time, to_datetime
+
 
 def test_to_datetime_date_only():
     dt = to_datetime("2023-10-27")

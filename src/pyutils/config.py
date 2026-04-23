@@ -1,13 +1,12 @@
 import os
 import tomllib
 from pathlib import Path
-from typing import Optional
 
 from .logger import setup_logger
 
 logger = setup_logger(__name__)
 
-def load_config(app_name: str, default_config: dict, section_names: Optional[list]=None):
+def load_config(app_name: str, default_config: dict, section_names: list | None=None):
     """ ~/.config/narou/config.toml から設定を読み込む
 
     usage:

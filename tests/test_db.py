@@ -1,13 +1,14 @@
-import pytest
 from sqlite_utils import Database
+
 from pyutils.db import get_db, upsert_data
+
 
 def test_get_db(tmp_path):
     db_path = tmp_path / "test.db"
     with get_db(db_path) as db:
         assert isinstance(db, Database)
         db["test"].insert({"id": 1, "name": "foo"})
-    
+
     # 閉じた後にデータがあるか再確認
     with get_db(db_path) as db:
         rows = list(db["test"].rows)
@@ -19,7 +20,7 @@ def test_upsert_data_insert(tmp_path):
     with get_db(db_path) as db:
         data = {"name": "new item", "value": 10}
         pk = upsert_data(db, "items", data)
-        
+
         assert pk is not None
         assert db["items"].count == 1
         row = db["items"].get(pk)
@@ -30,11 +31,11 @@ def test_upsert_data_update(tmp_path):
     with get_db(db_path) as db:
         # 初期データ
         pk = upsert_data(db, "items", {"name": "old", "value": 5})
-        
+
         # 更新
         data = {"id": pk, "name": "updated", "value": 20}
         new_pk = upsert_data(db, "items", data)
-        
+
         assert new_pk == pk
         assert db["items"].count == 1
         row = db["items"].get(pk)
