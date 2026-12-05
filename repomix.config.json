@@ -30,6 +30,7 @@
   "include": [
     "pyproject.toml",
     "src/**/*.py",
+    "tests/**/*.py",
   ],
   "ignore": {
     "useGitignore": true,

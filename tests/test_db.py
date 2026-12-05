@@ -50,3 +50,17 @@ def test_upsert_data_with_empty_pk(tmp_path):
         pk = upsert_data(db, "items", data)
         assert pk is not None
         assert db["items"].count == 1
+
+
+def test_get_db_creates_parent_dir(tmp_path):
+    db_path = tmp_path / "nested" / "dir" / "test.db"
+    with get_db(db_path) as db:
+        db["test"].insert({"id": 1})
+    assert db_path.exists()
+
+def test_upsert_data_with_zero_pk(tmp_path):
+    # pk=0 は未指定ではなく、有効なIDとして扱う
+    with get_db(tmp_path / "test.db") as db:
+        pk = upsert_data(db, "items", {"id": 0, "name": "zero"})
+        assert pk == 0
+        assert db["items"].get(0)["name"] == "zero"

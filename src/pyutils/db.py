@@ -1,4 +1,5 @@
 from contextlib import contextmanager
+from pathlib import Path
 from typing import Any
 
 from sqlite_utils import Database
@@ -15,6 +16,8 @@ def get_db(path):
         with get_db(DB_PATH) as db:
             db["table_name"].insert(data)
     """
+    if str(path) != ":memory:":
+        Path(path).expanduser().parent.mkdir(parents=True, exist_ok=True)
     db = Database(path)
     logger.debug(f"db path: {path}")
     try:
@@ -41,7 +44,8 @@ def upsert_data(
     """
     record = data.copy()
 
-    if pk in record and not record[pk]:
+    # pk=0 は有効なIDとして扱い、None と空文字だけを未指定とみなす
+    if pk in record and record[pk] in (None, ""):
         del record[pk]
 
     try:
@@ -57,4 +61,4 @@ def upsert_data(
     except Exception as e:
         # 5. エラーハンドリングの統一
         logger.error(f"Failed to upsert to {table_name}: {e}")
-        raise e
+        raise

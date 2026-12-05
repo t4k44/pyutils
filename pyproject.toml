@@ -1,6 +1,6 @@
 [project]
 name = "pyutils"
-version = "0.1.2"
+version = "0.2.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
@@ -22,7 +22,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.9.21,<0.10.0"]
+requires = ["uv_build>=0.13"]
 build-backend = "uv_build"
 
 [tool.pytest.ini_options]
@@ -33,7 +33,7 @@ markers   = [
 ]
 
 [tool.ruff]
-target-version = "py314"  # プロジェクトの最小サポートバージョンを指定
+target-version = "py313"  # requires-python の下限に合わせる
 line-length = 120
 exclude = [".venv", "venv", "build", "dist"]
 
@@ -50,9 +50,6 @@ quote-style = "double"  # Black互換のフォーマッタを有効化
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = [
-  "S101",   # assert の使用を許可
-  "ARG",    # 未使用の引数を許可（fixture用）
-  "F811",   # 再定義を許可（fixture用）
   "E501",   # 長いテストデータを許可
   "RUF001", # 全角記号
 ]

@@ -1,6 +1,8 @@
 from datetime import datetime
 
-from pyutils.format import normalize_time, to_datetime
+import pytest
+
+from pyutils.format import normalize_time, to_datetime, to_datetime_or_now
 
 
 def test_to_datetime_date_only():
@@ -8,8 +10,15 @@ def test_to_datetime_date_only():
     assert dt == datetime(2023, 10, 27)
 
 def test_to_not_date():
+    # 解釈できない文字列は現在時刻に化けず、例外になる
+    with pytest.raises(ValueError):
+        to_datetime("foobar")
+    with pytest.raises(ValueError):
+        to_datetime("25:00")
+
+def test_to_datetime_or_now():
     now = datetime.now()
-    dt = to_datetime("foobar")
+    dt = to_datetime_or_now("foobar")
     assert dt.hour   == now.hour
     assert dt.minute == now.minute
     assert dt.year   == now.year

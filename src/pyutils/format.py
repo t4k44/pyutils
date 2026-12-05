@@ -3,7 +3,11 @@ from datetime import datetime
 
 
 def to_datetime(v_str: str) -> datetime:
-    """文字列を解析して datetime オブジェクトを返す"""
+    """文字列を解析して datetime オブジェクトを返す。
+
+    対応形式: "YYYY-MM-DD" / "HH:MM[:SS]"(今日) / "YYYY-MM-DD HH:MM[:SS]"
+    解釈できない文字列や範囲外の値は ValueError。
+    """
     now = datetime.now()
 
     if re.match(r"^\d{4}-\d{2}-\d{2}$", v_str):
@@ -17,7 +21,15 @@ def to_datetime(v_str: str) -> datetime:
         fmt = "%Y-%m-%d %H:%M:%S" if m.group(3) else "%Y-%m-%d %H:%M"
         return datetime.strptime(v_str, fmt)
 
-    return now
+    raise ValueError(f"cannot parse datetime: {v_str!r}")
+
+
+def to_datetime_or_now(v_str: str) -> datetime:
+    """to_datetime と同じだが、解釈できない場合は現在時刻を返す(従来の挙動)。"""
+    try:
+        return to_datetime(v_str)
+    except ValueError:
+        return datetime.now()
 
 
 def normalize_time(v_str: str) -> str:
