@@ -64,3 +64,23 @@ def test_upsert_data_with_zero_pk(tmp_path):
         pk = upsert_data(db, "items", {"id": 0, "name": "zero"})
         assert pk == 0
         assert db["items"].get(0)["name"] == "zero"
+
+
+def test_upsert_data_with_empty_string_pk(tmp_path):
+    # pk="" も未指定として新規登録になる
+    with get_db(tmp_path / "test.db") as db:
+        pk = upsert_data(db, "items", {"id": "", "name": "empty-pk"})
+        assert pk not in (None, "")
+        assert db["items"].get(pk)["name"] == "empty-pk"
+
+
+def test_upsert_data_error_is_logged_and_reraised(tmp_path, capsys):
+    import sqlite3
+
+    import pytest
+    with get_db(tmp_path / "test.db") as db:
+        db["items"].create({"id": int, "name": str}, pk="id", not_null={"name"})
+        db["items"].insert({"id": 1, "name": "x"})
+        with pytest.raises(sqlite3.IntegrityError):
+            upsert_data(db, "items", {"id": 1, "name": None})
+    assert "Failed to upsert to items" in capsys.readouterr().err

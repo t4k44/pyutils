@@ -56,3 +56,12 @@ def test_to_datetime_full_no_seconds():
 def test_normalize_time():
     res = normalize_time("2023-10-27 12:34")
     assert res == "2023-10-27 12:34:00"
+
+
+def test_to_datetime_time_only_zero_microsecond():
+    assert to_datetime("12:34:56").microsecond == 0
+
+
+def test_to_datetime_error_message():
+    with pytest.raises(ValueError, match=r"cannot parse datetime: 'foobar'"):
+        to_datetime("foobar")
